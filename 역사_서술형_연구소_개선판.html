@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17233f">
+<title>HISTORY LAB | 서술형 출제 도구</title>
+<style>
+:root{--navy:#17233f;--blue:#4866df;--blue-light:#eef2ff;--ink:#202942;--muted:#69758e;--line:#e3e8f2;--paper:#fff;--bg:#f5f7fc;--mint:#e7f7f1;--orange:#fff3e6;--shadow:0 12px 36px #17233f0c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;font-weight:750;border-radius:12px;padding:11px 15px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #9aaeff;outline-offset:2px}button:disabled{opacity:.55;cursor:wait}
+.shell{max-width:1150px;margin:auto;padding:18px 16px 48px}.hero{background:linear-gradient(130deg,#17233f,#354c9f 70%,#657ce2);color:#fff;border-radius:25px;padding:27px 26px;position:relative;overflow:hidden}.hero:after{content:"H";position:absolute;font-size:190px;font-weight:900;right:14px;top:-75px;opacity:.07}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#cbd6ff}.hero h1{font-size:clamp(26px,5vw,40px);line-height:1.2;margin:7px 0 10px}.hero p{margin:0;color:#e4eaff;max-width:700px}.herofoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tag{font-size:12px;padding:6px 10px;border-radius:100px;background:#ffffff1c;border:1px solid #ffffff28}
+.layout{display:grid;grid-template-columns: minmax(0,1.08fr) minmax(300px,.92fr);gap:16px;margin-top:17px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:var(--shadow);min-width:0}.panel+.panel{margin-top:15px}.panel h2{font-size:18px;margin:0 0 15px;display:flex;align-items:center;gap:9px}.num{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--blue-light);color:var(--blue);font-size:13px}.sub{color:var(--muted);font-size:13px;margin:-8px 0 15px}.field{margin:0 0 14px}.field label,.field .lab{display:block;font-weight:750;font-size:13px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #d9e0ed;background:#fff;border-radius:11px;padding:11px 12px;color:var(--ink)}textarea{resize:vertical;min-height:150px}#source{min-height:245px}.help{font-size:12px;color:var(--muted);margin-top:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{display:flex;align-items:center;gap:7px;padding:8px 10px;background:#f7f8fc;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:600}.chip input{accent-color:var(--blue);width:16px;height:16px;margin:0}.sectionline{height:1px;background:var(--line);margin:17px 0}.primary{background:var(--blue);color:#fff}.light{background:var(--blue-light);color:#3552c7}.neutral{background:#edf0f6;color:#43506a}.full{width:100%;font-size:16px;padding:14px}.buttons{display:flex;gap:8px;flex-wrap:wrap}.buttons>*{flex:1}.notice{padding:11px 13px;border-radius:12px;background:#f2f5ff;color:#43558b;font-size:12px}.api{background:#fbfcff;border:1px dashed #cdd5e8;border-radius:14px;padding:14px}.api summary{cursor:pointer;font-weight:800;font-size:14px}.apiBody{padding-top:13px}.status{font-size:13px;color:var(--muted);min-height:20px;margin-top:8px}.output{margin-top:18px}.outputHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.outputHead h2{margin:0;font-size:20px}.empty{text-align:center;padding:35px 15px;color:var(--muted);border:1px dashed #cbd4e5;border-radius:15px;margin-top:15px}.empty strong{display:block;color:#3b4966;margin-bottom:6px}.qcard{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:13px;background:#fff}.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.badge{background:#eef2ff;color:#4059c5;border-radius:100px;padding:5px 9px;font-size:11px;font-weight:800}.qcard h3{font-size:16px;margin:12px 0 10px;white-space:pre-wrap}.qdetail{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.qcard textarea{min-height:115px;margin-top:12px}.qtools{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.qtools button{font-size:12px;padding:8px 10px}.fold{background:#f6f8ff;border-radius:11px;padding:12px;margin-top:10px;font-size:13px;white-space:pre-wrap}.fold h4{margin:0 0 7px}.fold ul{margin:5px 0 0;padding-left:20px}.fold.hidden{display:none}.mark{font-size:12px;color:#16734f;background:var(--mint);padding:5px 8px;border-radius:8px}.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.shell{padding:12px 10px 35px}.hero{padding:23px 18px;border-radius:19px}.panel{padding:16px}.hero:after{font-size:130px;top:-45px}.outputHead{align-items:flex-start}.outputHead .buttons{width:100%}}
+@media(max-width:420px){.two,.three{grid-template-columns:1fr 1fr}.chip{font-size:12px;padding:7px 8px}.qcard{padding:13px}}
+@media print{body{background:white}.hero,.layout,.outputHead .buttons,.qtools,.answerBox,.foot{display:none!important}.shell{max-width:none;padding:0}.output{margin:0}.panel{border:0;box-shadow:none;padding:0}.qcard{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+<div class="eyebrow">STUDY • THINK • WRITE</div>
+<h1>HISTORY LAB</h1>
+<p>내 공부 자료로 만드는 맞춤형 역사 서술형 연습.<br>출제 관점부터 답안 분량, 채점 기준까지 세밀하게 설정하세요.</p>
+<div class="herofoot"><span class="tag">📱 모바일 최적화</span><span class="tag">🧠 AI 선택 연결</span><span class="tag">📝 답안 작성 · 평가 기준</span></div>
+</header>
+<div class="layout">
+<main>
+<section class="panel">
+<h2><span class="num">01</span> 학습 자료</h2>
+<p class="sub">교과서 필기, 수업 요약, 단원 정리 내용을 붙여 넣으세요.</p>
+<div class="field"><label for="source">공부 내용 <span style="color:#d34">필수</span></label><textarea id="source" placeholder="예) 고려 광종은 노비안검법을 실시하여 억울하게 노비가 된 사람을 양인으로 해방하였다. 또한 과거제를 도입해 유교적 소양을 갖춘 관료를 등용하고 왕권을 강화하였다."></textarea><div class="help">자료를 구체적으로 입력할수록 문제와 답안의 정확도가 높아집니다.</div></div>
+<div class="two">
+<div class="field"><label for="unit">시대 / 단원 (선택)</label><input id="unit" placeholder="예: 고려 전기"></div>
+<div class="field"><label for="grade">학년 / 시험 수준</label><select id="grade"><option>중학교</option><option selected>중학교 심화</option><option>고등학교</option><option>한국사능력검정</option><option>자유 설정</option></select></div>
+</div>
+<div class="field"><label>포함할 핵심 범위</label><div class="chips">
+<label class="chip"><input type="checkbox" value="인물" checked> 인물</label><label class="chip"><input type="checkbox" value="사건·정책" checked> 사건·정책</label><label class="chip"><input type="checkbox" value="배경"> 배경</label><label class="chip"><input type="checkbox" value="원인과 결과" checked> 원인·결과</label><label class="chip"><input type="checkbox" value="의의와 영향" checked> 의의·영향</label><label class="chip"><input type="checkbox" value="연도와 순서"> 연도·순서</label><label class="chip"><input type="checkbox" value="용어·개념" checked> 용어·개념</label>
+</div></div>
+<div class="buttons"><button class="light" id="sample">예시 자료</button><button class="neutral" id="clearSource">자료 지우기</button></div>
+</section>
+<section class="panel">
+<h2><span class="num">02</span> 출제 설계</h2>
+<p class="sub">문제의 형식과 생각해야 할 깊이를 직접 조절합니다.</p>
+<div class="field"><label>문제 유형 (여러 개 선택 가능)</label><div class="chips" id="types">
+<label class="chip"><input type="checkbox" value="핵심 개념 설명" checked> 개념 설명</label><label class="chip"><input type="checkbox" value="원인과 결과 분석" checked> 원인·결과</label><label class="chip"><input type="checkbox" value="비교와 대조"> 비교·대조</label><label class="chip"><input type="checkbox" value="역사적 의의 평가" checked> 의의·평가</label><label class="chip"><input type="checkbox" value="사건 전개 과정"> 전개 과정</label><label class="chip"><input type="checkbox" value="자료 또는 사료 해석"> 사료·자료 해석</label><label class="chip"><input type="checkbox" value="종합적 논술"> 종합 논술</label><label class="chip"><input type="checkbox" value="주장과 근거 제시"> 주장·근거</label>
+</div></div>
+<div class="three">
+<div class="field"><label for="numQ">문항 수</label><select id="numQ"><option>3</option><option selected>5</option><option>7</option><option>10</option><option>15</option></select></div>
+<div class="field"><label for="difficulty">난이도</label><select id="difficulty"><option value="쉬움">쉬움</option><option value="보통" selected>보통</option><option value="어려움">어려움</option><option value="최상위">최상위</option></select></div>
+<div class="field"><label for="score">문항당 점수</label><select id="score"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>배점 직접 지정</option></select></div>
+</div>
+<div class="two">
+<div class="field"><label for="answerLen">답안 권장 길이</label><select id="answerLen"><option>1~2문장</option><option selected>3~4문장</option><option>5~6문장</option><option>한 문단</option><option>긴 논술형</option></select></div>
+<div class="field"><label for="style">질문 문체</label><select id="style"><option>교과서형</option><option selected>학교 시험형</option><option>수능·모의고사형</option><option>탐구 보고서형</option><option>토론·논술형</option></select></div>
+</div>
+<div class="field"><label for="thinking">요구 사고 수준</label><select id="thinking"><option value="사실을 정확히 회상하고 설명">기억·설명</option><option value="사실 사이의 관계를 분석하고 인과를 설명" selected>분석·연결</option><option value="자료를 해석하고 근거를 들어 판단">해석·판단</option><option value="여러 관점을 비교하고 역사적 의미를 평가">비교·평가</option><option value="배운 내용을 종합해 논리적인 주장을 구성">종합·논증</option></select></div>
+<div class="field"><label for="promptStyle">문제 문장 구성</label><select id="promptStyle"><option>짧고 명확하게</option><option selected>상황 제시 후 질문</option><option>두 개의 조건을 포함</option><option>자료를 제시하고 분석 요구</option><option>단계별 소문항 (가), (나)</option></select></div>
+<div class="field"><label for="custom">나만의 세부 지시</label><textarea id="custom" style="min-height:90px" placeholder="예: 왕의 이름만 묻는 문제는 제외. 정책의 목적과 결과를 연결해 출제. 문제에 답의 핵심 단어를 노출하지 말 것."></textarea></div>
+</section>
+</main>
+<aside>
+<section class="panel">
+<h2><span class="num">03</span> AI 연결 (간단 설정)</h2>
+<p class="sub">복잡한 서버 주소 대신, Gemini API 키만 입력하는 방식입니다.</p>
+<div class="notice">AI 사용에는 Google AI Studio에서 발급한 API 키가 필요할 수 있습니다. 무료 사용량과 제한은 계정·모델별로 다릅니다.</div>
+<div class="field" style="margin-top:14px"><label for="gemKey">Gemini API 키</label><input type="password" id="gemKey" placeholder="API 키를 여기에 붙여넣기" autocomplete="off"><div class="help">키는 이 파일에 저장하지 않습니다. 페이지를 닫으면 다시 입력해야 합니다.</div></div>
+<div class="field"><label for="gemModel">모델 선택</label><select id="gemModel"><option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-lite (빠른 생성)</option><option value="gemini-3.1-pro-preview">Gemini 3.1 Pro-preview (복잡한 분석)</option></select><div class="help">모델 사용 가능 여부는 Google AI Studio의 최신 목록을 확인하세요.</div></div>
+<div class="buttons"><button class="light" id="keyHelp">키 발급 페이지</button><button class="neutral" id="forgetKey">키 지우기</button></div>
+<div id="aiStatus" class="status" aria-live="polite">API 키가 없어도 기본 출제 기능은 이용할 수 있습니다.</div>
+<div class="sectionline"></div>
+<h2><span class="num">04</span> 채점 기준 설정</h2>
+<div class="field"><label for="rubric">평가 기준 구성</label><select id="rubric"><option value="개념 정확성, 핵심 내용, 인과 관계, 서술의 논리성">기본 4요소</option><option value="역사적 사실 정확성, 시대 맥락, 근거 제시, 논리적 구성">역사 탐구형</option><option value="핵심 용어 포함, 질문 조건 충족, 설명의 구체성">학교 채점표형</option><option value="사용자가 지정한 평가 기준">직접 설정</option></select></div>
+<div class="field"><label for="rubricCustom">직접 채점 기준 (선택)</label><textarea id="rubricCustom" style="min-height:75px" placeholder="예: 노비안검법의 대상 2점, 목적 3점, 왕권 강화와 연결 5점"></textarea></div>
+<div class="field"><label for="feedback">답안 피드백 방식</label><select id="feedback"><option>핵심 누락만 알려주기</option><option selected>강점·보완점·수정 방향</option><option>기준별 점수와 이유</option><option>모범 답안과 비교 분석</option></select></div>
+</section>
+<section class="panel">
+<h2><span class="num">TIP</span> 사용 방법</h2>
+<ul style="font-size:13px;color:var(--muted);padding-left:19px;margin:0">
+<li>자료 입력 후 원하는 출제 옵션을 고르세요.</li><li>AI 키가 있으면 AI 생성, 없으면 기본 출제 템플릿이 작동합니다.</li><li>생성된 문항은 수정하거나 삭제할 수 있습니다.</li><li>답안을 작성하고 기준을 펼쳐 자기 점검하세요.</li><li>인쇄 버튼으로 시험지 형태로 저장할 수 있습니다.</li>
+</ul>
+</section>
+</aside>
+</div>
+<section class="panel output">
+<div class="outputHead"><h2>05 · 생성된 서술형 시험지</h2><div class="buttons"><button class="light" id="toggleAll">모범 답안 열기</button><button class="neutral" id="print">인쇄 / PDF</button><button class="neutral" id="export">텍스트 저장</button></div></div>
+<div id="result"><div class="empty"><strong>아직 문제가 생성되지 않았어요.</strong>위에서 자료와 출제 조건을 설정한 뒤 생성 버튼을 눌러주세요.</div></div>
+<div class="sectionline"></div>
+<button class="primary full" id="make">✦ 설정대로 서술형 문제 생성</button>
+<div class="status" id="mainStatus" aria-live="polite"></div>
+</section>
+<div class="foot">HISTORY LAB · 개인 학습용 서술형 문제 제작 도구</div>
+</div>
+<script>
+const el=id=>document.getElementById(id);let qs=[],allOpen=false;
+const sample="고려는 918년 왕건이 건국하였고, 936년 후삼국을 통일하였다. 태조는 호족을 포섭하기 위해 혼인 정책과 사성 정책을 실시하였다. 또한 호족을 견제하기 위해 사심관 제도와 기인 제도를 마련하였다. 광종은 노비안검법을 실시하여 억울하게 노비가 된 사람을 양인으로 해방하고, 과거제를 도입하여 왕권을 강화하였다. 성종은 최승로의 시무 28조를 받아들여 유교 정치 이념을 바탕으로 통치 체제를 정비하고 12목에 지방관을 파견하였다.";
+const checked=id=>[...el(id).querySelectorAll('input:checked')].map(x=>x.value);
+function config(){return {unit:el('unit').value,grade:el('grade').value,types:checked('types'),n:+el('numQ').value,difficulty:el('difficulty').value,score:el('score').value,length:el('answerLen').value,style:el('style').value,thinking:el('thinking').value,promptStyle:el('promptStyle').value,custom:el('custom').value,rubric:el('rubric').value,rubricCustom:el('rubricCustom').value,feedback:el('feedback').value}}
+function getTypes(){return checked('types')}
+function cleanSentences(s){return s.split(/[.!?。]\s*/).map(x=>x.trim()).filter(x=>x.length>8)}
+function localMake(){
+ const s=el('source').value.trim(),c=config();if(!s)return [];
+ let sentences=cleanSentences(s);if(!sentences.length)sentences=[s];let types=c.types.length?c.types:['핵심 내용 설명'];
+ const prompts={
+ '핵심 개념 설명':x=>`다음 내용에 등장하는 핵심 개념을 설명하고, 그 특징 또는 목적을 서술하시오.\n[학습 내용] ${x}`,
+ '원인과 결과 분석':x=>`다음 역사적 사실의 배경이나 원인과 그 결과를 연결하여 서술하시오.\n[학습 내용] ${x}`,
+ '비교와 대조':x=>`학습 내용에서 비교할 수 있는 두 요소를 찾아 공통점 또는 차이점을 근거와 함께 서술하시오.\n[학습 내용] ${x}`,
+ '역사적 의의 평가':x=>`다음 사건 또는 정책이 당시 역사에서 지닌 의의와 영향을 서술하시오.\n[학습 내용] ${x}`,
+ '사건 전개 과정':x=>`다음 사건 또는 정책의 전개 과정을 주요 단계와 순서에 따라 서술하시오.\n[학습 내용] ${x}`,
+ '자료 또는 사료 해석':x=>`다음 학습 내용을 자료로 보고, 여기서 확인할 수 있는 사실과 역사적 의미를 설명하시오.\n[자료] ${x}`,
+ '종합적 논술':x=>`다음 내용을 배경, 전개, 결과의 관계가 드러나도록 종합하여 서술하시오.\n[학습 내용] ${x}`,
+ '주장과 근거 제시':x=>`다음 역사적 사실에 대한 해석이나 평가를 제시하고, 학습 내용에서 근거를 찾아 논리적으로 서술하시오.\n[학습 내용] ${x}`
+ };
+ return Array.from({length:c.n},(_,i)=>{let src=sentences[i%sentences.length],type=types[i%types.length],question=(prompts[type]||prompts['핵심 개념 설명'])(src);
+ question+=`\\n[답안 조건] ${c.length} / ${c.thinking} / ${c.style}`;
+ if(c.custom.trim())question+='\\n[추가 지시] '+c.custom.trim();
+ return {type,question,answer:'기본 생성 기능은 질문 형식만 구성합니다. 실제 모범 답안은 AI 연결 후 생성할 수 있습니다.',keywords:src.split(/\s+/).filter(w=>w.length>1).slice(0,6),rubric:c.rubric.split(',').map(x=>x.trim()),score:c.score,src};
+ });
+}
+async function aiMake(){
+ const key=el('gemKey').value.trim(),model=el('gemModel').value;
+ const c=config(),source=el('source').value.trim();
+ const prompt=`너는 한국사 서술형 시험 출제 및 평가 전문가다. 사용자가 제공한 자료를 근거로 한국어 문항을 정확히 작성한다. 자료에 없는 역사 사실은 임의로 추가하지 말고, 자료만으로 답할 수 없는 질문은 만들지 않는다. 요구한 설정을 엄격히 반영한다. 질문은 서로 중복되지 않게 구성하고, 모범 답안은 질문 조건을 모두 충족한다. JSON 배열만 출력하며 각 항목은 {"type":"문항 유형","question":"문제","answer":"모범 답안","keywords":["핵심어"],"rubric":["채점 요소"]} 구조다.\n설정:${JSON.stringify(c)}\n학습 자료:\n${source}\n문항수:${c.n}`;
+ el('aiStatus').textContent='AI에 문제를 요청하는 중…';
+ const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+ const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.55,responseMimeType:'application/json'}})});
+ const data=await response.json();if(!response.ok)throw Error(data.error?.message||`HTTP ${response.status}`);
+ const text=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';let parsed=JSON.parse(text.replace(/^```json?\s*/,'').replace(/\s*```$/,''));
+ if(!Array.isArray(parsed))throw Error('AI 응답 형식을 읽지 못했습니다.');
+ return parsed.slice(0,c.n).map(x=>({...x,score:c.score}));
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function render(){
+ const root=el('result');root.innerHTML='';
+ if(!qs.length){root.innerHTML='<div class="empty"><strong>아직 문제가 생성되지 않았어요.</strong>자료와 출제 조건을 설정해 주세요.</div>';return}
+ qs.forEach((q,i)=>{
+  const card=document.createElement('article');card.className='qcard';
+  card.innerHTML=`<div class="qhead"><span class="badge">${i+1}번 · ${esc(q.type||'서술형')}</span><span class="mark">${esc(q.score||'10')}점</span></div><h3 contenteditable="true" aria-label="문제 편집">${esc(q.question||q.q||'문항')}</h3><div class="qdetail"><span>키워드: ${esc((q.keywords||[]).join(' · '))}</span><span>자료 기반 출제</span></div><div class="answerBox"><textarea placeholder="답안을 직접 작성해 보세요." aria-label="${i+1}번 답안"></textarea></div><div class="qtools"><button class="light reveal">답안·채점 기준</button><button class="neutral copy">문항 복사</button><button class="neutral delete">문항 삭제</button></div><div class="fold ${allOpen?'':'hidden'}"><h4>모범 답안</h4><div class="ans">${esc(q.answer||'모범 답안이 제공되지 않았습니다.')}</div><h4 style="margin-top:12px">채점 기준</h4><ul class="criteria">${(q.rubric||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
+  card.querySelector('.reveal').onclick=()=>card.querySelector('.fold').classList.toggle('hidden');
+  card.querySelector('.delete').onclick=()=>{qs.splice(i,1);render()};
+  card.querySelector('.copy').onclick=async()=>{await navigator.clipboard?.writeText((q.question||q.q)+'\n\n모범 답안: '+(q.answer||''));el('mainStatus').textContent='문항을 복사했습니다.'};
+  root.append(card);
+ });
+}
+el('make').onclick=async()=>{
+ if(!el('source').value.trim()){el('mainStatus').textContent='학습 내용을 먼저 입력해 주세요.';el('source').focus();return}
+ const b=el('make');b.disabled=true;b.textContent='생성 중…';
+ try{if(el('gemKey').value.trim()){qs=await aiMake();el('aiStatus').textContent='AI 문제 생성 완료';el('mainStatus').textContent='AI가 설정을 반영해 문제를 만들었습니다.'}
+ else{qs=localMake();el('mainStatus').textContent='기본 출제 틀로 생성했습니다. 모범 답안까지 AI로 만들려면 Gemini 키를 입력하세요.'}}
+ catch(e){qs=localMake();el('aiStatus').textContent='AI 연결 오류: '+e.message;el('mainStatus').textContent='AI 연결에 실패해 기본 출제 방식으로 생성했습니다.'}
+ render();b.disabled=false;b.textContent='✦ 설정대로 서술형 문제 생성';el('result').scrollIntoView({behavior:'smooth',block:'start'});
+};
+el('sample').onclick=()=>{el('source').value=sample;el('unit').value='고려 전기';el('mainStatus').textContent='예시 학습 자료를 넣었습니다.'};
+el('clearSource').onclick=()=>{el('source').value='';el('mainStatus').textContent='학습 자료를 지웠습니다.'};
+el('keyHelp').onclick=()=>window.open('https://aistudio.google.com/app/apikey','_blank','noopener');
+el('forgetKey').onclick=()=>{el('gemKey').value='';el('aiStatus').textContent='API 키를 입력하지 않았습니다.'};
+el('toggleAll').onclick=()=>{allOpen=!allOpen;el('toggleAll').textContent=allOpen?'모범 답안 닫기':'모범 답안 열기';render()};
+el('print').onclick=()=>window.print();
+el('export').onclick=()=>{let txt=qs.map((q,i)=>`${i+1}. ${q.question||q.q}\n[배점] ${q.score||10}점\n[모범 답안] ${q.answer||'미제공'}\n[채점 기준] ${(q.rubric||[]).join(', ')}\n`).join('\n');let blob=new Blob([txt],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='역사_서술형_시험지.txt';a.click();URL.revokeObjectURL(a.href)};
+</script>
+</body>
+</html>
